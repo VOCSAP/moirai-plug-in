@@ -1,0 +1,10 @@
+{
+  "name": "moira",
+  "version": "0.1.0",
+  "description": "Wires the moira hooks (folder registry and guarded recursive delete for Windows) into Claude Code, and ships a skill that cleans up the session's folders.",
+  "author": { "name": "VOCSAP" },
+  "homepage": "https://github.com/VOCSAP/moirai",
+  "repository": "https://github.com/VOCSAP/moirai",
+  "license": "MIT OR Apache-2.0",
+  "keywords": ["moira", "hooks", "safety", "windows", "cleanup"]
+}

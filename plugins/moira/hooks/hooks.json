@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "PreToolUse"], "timeout": 5, "onFailure": "block" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "PostToolUse"], "timeout": 5 } ] }
+    ],
+    "PostToolUseFailure": [
+      { "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "PostToolUseFailure"], "timeout": 5 } ] }
+    ],
+    "PostToolBatch": [
+      { "matcher": "",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "PostToolBatch"], "timeout": 5 } ] }
+    ],
+    "Stop": [
+      { "matcher": "",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "Stop"], "timeout": 5 } ] }
+    ],
+    "SubagentStop": [
+      { "matcher": "",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "SubagentStop"], "timeout": 5 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "matcher": "",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "UserPromptSubmit"], "timeout": 5 } ] }
+    ],
+    "SessionEnd": [
+      { "matcher": "",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "SessionEnd"], "timeout": 5 } ] }
+    ]
+  }
+}

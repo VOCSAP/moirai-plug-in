@@ -1,0 +1,17 @@
+{
+  "name": "moirai",
+  "owner": { "name": "VOCSAP" },
+  "metadata": {
+    "description": "Claude Code plugins for moira, the guarded recursive delete for Windows."
+  },
+  "plugins": [
+    {
+      "name": "moira",
+      "source": "./plugins/moira",
+      "description": "Wires the moira hooks into Claude Code and ships the moira-cleanup skill.",
+      "version": "0.1.0",
+      "license": "MIT OR Apache-2.0",
+      "keywords": ["moira", "hooks", "safety", "windows", "cleanup"]
+    }
+  ]
+}
