@@ -1,6 +1,6 @@
 # moirai-plug-in
 
-English version: [README.md](README.md)
+[English](README.md) | **Français**
 
 Une marketplace Claude Code nommée `moirai`. Elle publie un seul plugin, `moira`, qui branche [moira](https://github.com/VOCSAP/moirai) sur Claude Code. `moira` est un CLI Windows qui tient le registre des dossiers que les agents créent ou modifient, et n'autorise une suppression récursive (`moira rm`) que sur ces dossiers.
 
