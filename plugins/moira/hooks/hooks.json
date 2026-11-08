@@ -31,6 +31,14 @@
     "SessionEnd": [
       { "matcher": "",
         "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "SessionEnd"], "timeout": 5 } ] }
+    ],
+    "SessionStart": [
+      { "matcher": "",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "SessionStart"], "timeout": 5 } ] }
+    ],
+    "SubagentStart": [
+      { "matcher": "",
+        "hooks": [ { "type": "command", "command": "moira", "args": ["hook", "SubagentStart"], "timeout": 5 } ] }
     ]
   }
 }

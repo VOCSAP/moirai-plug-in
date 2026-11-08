@@ -13,7 +13,7 @@ ne fait rien ; sans le plugin, le binaire n'observe rien.
 - `.claude-plugin/marketplace.json` : catalogue de la marketplace, pointe vers
   `./plugins/moira`.
 - `plugins/moira/.claude-plugin/plugin.json` : manifeste du plugin.
-- `plugins/moira/hooks/hooks.json` : les huit hooks `moira hook <Event>`.
+- `plugins/moira/hooks/hooks.json` : les dix hooks `moira hook <Event>`.
 - `plugins/moira/skills/moira-cleanup/SKILL.md` : skill de nettoyage de fin de
   session, qui ne supprime que par `moira rm`.
 
@@ -30,13 +30,14 @@ Le second signale `ICON_MISSING` en avertissement : sans effet sur la validation
 
 ## Invariants à tenir à la main
 
-- **Câblage des hooks** : huit événements (`PreToolUse`, `PostToolUse`,
+- **Câblage des hooks** : dix événements (`PreToolUse`, `PostToolUse`,
   `PostToolUseFailure`, `PostToolBatch`, `Stop`, `SubagentStop`,
-  `UserPromptSubmit`, `SessionEnd`), en forme exec (`"command": "moira"`,
+  `UserPromptSubmit`, `SessionEnd`, `SessionStart`, `SubagentStart`), en forme exec (`"command": "moira"`,
   `"args": ["hook", "<Event>"]`, `"timeout": 5`), sans shell. Les trois
   événements d'outil portent le matcher
-  `Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell`, les cinq autres un
-  matcher vide. Ce câblage reproduit la section 4 du guide INSTALL de moirai :
+  `Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell`, les sept autres un
+  matcher vide. `SessionStart` et `SubagentStart` n'observent rien : moira y
+  écrit sur stdout la consigne des dossiers temporaires des processus enfants. Ce câblage reproduit la section 4 du guide INSTALL de moirai :
   une modification d'un côté se reporte de l'autre.
 - **Fail-closed** : seul `PreToolUse` porte `"onFailure": "block"` (Claude Code
   2.1.295 ou plus). Un binaire absent ou cassé bloque alors tout appel d'outil
